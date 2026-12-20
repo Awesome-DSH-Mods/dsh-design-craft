@@ -1,0 +1,14 @@
+# dsh-design-craft bundle layer.
+#
+# One Host plugin registers the two bundled skills (design-craft and
+# design-clone) and, when enabled, the advisory post-edit/turn-end design
+# checks. The check hook is local and in-process: no child process, network,
+# or browser runs from a hook event.
+- insert:
+    - id: dsh-design-craft
+      name: dsh-design-craft
+      config:
+        hook:
+          enabled: true
+          stopPass: true
+          maxStopSteersPerTurn: 2

@@ -1,0 +1,60 @@
+{
+  "name": "dsh-design-craft",
+  "version": "1.0.0",
+  "description": "Design taste, website reverse-engineering, local browser inspection, and advisory design checks for DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.js",
+  "homepage": "https://github.com/Awesome-DSH-Mods/dsh-design-craft#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Awesome-DSH-Mods/dsh-design-craft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Awesome-DSH-Mods/dsh-design-craft/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "design",
+    "frontend",
+    "website-cloner",
+    "ui",
+    "ux",
+    "skill"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "skills",
+    "references",
+    "scripts",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.mjs\" \"test/browser/*.test.mjs\" test/contract.test.mjs",
+    "check": "node test/contract.test.mjs"
+  }
+}

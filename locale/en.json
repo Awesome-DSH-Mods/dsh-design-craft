@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Design craft",
+    "description": "Design taste, website cloning, and local browser checks for DeepSeek Harness. Two skills: design-craft designs, critiques, and polishes web UI with a subject-specific direction and evidence from rendered pages; design-clone observes and rebuilds sites you own or may reproduce, or extracts their design system into DESIGN.md for original work. Bundled scripts use your installed Chrome, Edge, or Chromium for inspection, comparison, asset capture, static checks, and accessibility audits, and an advisory hook checks UI edits. Works publicly and offline without accounts or downloaded browsers; native apps, authenticated pages, and CAPTCHA-protected sites are out of scope."
+  }
+}

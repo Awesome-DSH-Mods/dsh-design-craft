@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Design craft">
+  <rect x="6" y="6" width="24" height="24" rx="5" fill="none" stroke="#6C86FF" stroke-width="2.6"/>
+  <path d="M12 11.5h12M12 16h7" fill="none" stroke="#6C86FF" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M12 25v-7a7 7 0 0 1 7 7Z" fill="#FF8A4C"/>
+  <circle cx="26.2" cy="23.8" r="1.6" fill="#6C86FF"/>
+</svg>

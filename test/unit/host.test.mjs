@@ -322,7 +322,7 @@ test('apply_patch checks every UI file in the patch', async () => {
     const [post] = listeners.get('tools/post-execute')
     const patch = '*** Begin Patch\n*** Update File: src/App.css\n@@\n+.x{background-clip:text}\n*** Add File: src/Hero.tsx\n+<div/>\n*** Add File: README.md\n+hi\n*** End Patch'
     const result = await post(execFor('apply_patch', { input: patch }, agent), {}, async () => ({ kind: 'accept' }))
-    assert.deepEqual(seen.map((file) => path.relative(cwd, file)), ['src/App.css', 'src/Hero.tsx'])
+    assert.deepEqual(seen.map((file) => path.relative(cwd, file).split(path.sep).join('/')), ['src/App.css', 'src/Hero.tsx'])
     assert.equal(result.additionalContexts.length, 1)
     assert.match(result.additionalContexts[0].content[0].text, /App\.css:3/)
   } finally {

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
 import {
   ROOT, browserPath, tempDir, cleanup, runNode, fixtureServer, htmlPage, pngSize, TINY_PNG, readJsonFile,
 } from '../helpers.mjs'
@@ -255,7 +255,9 @@ test('inspect writes self-ignoring working folders under .design when --out is o
       const run = await runNode(script, [`${server.url}/basic`, '--widths', '390', '--json'], { cwd: work, env: baseEnv() })
       assert.equal(run.status, 0, run.stderr)
       const summary = JSON.parse(run.stdout)
-      assert.ok(summary.report.startsWith(path.join(work, '.design', 'inspect')))
+      // os.tmpdir() can be a symlink on macOS; compare physical paths.
+      const realWork = await realpath(work)
+      assert.ok((await realpath(summary.report)).startsWith(path.join(realWork, '.design', 'inspect')))
       assert.equal(await readFile(path.join(work, '.design', '.gitignore'), 'utf8'), '*\n')
     } finally {
       await cleanup(work)

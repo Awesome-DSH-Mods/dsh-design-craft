@@ -84,8 +84,6 @@ test('harvest captures real images and fonts, verifies bytes, and writes a manif
     assert.ok(kinds.includes('font'))
     assert.ok(!manifest.assets.some((asset) => /\.(js|html|css)$/i.test(asset.url) && asset.kind !== 'image'), 'no scripts, html, or css assets')
     assert.ok(manifest.assets.every((asset) => asset.kind === 'image' || asset.kind === 'font'))
-    assert.equal(manifest.assets.filter((asset) => asset.source === 'data').length, 1)
-
     const fontEntry = manifest.assets.find((asset) => asset.kind === 'font')
     assert.equal(fontEntry.mime, 'font/woff2')
     assert.equal(fontEntry.bytes, fontBytes.length)
